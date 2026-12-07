@@ -1,6 +1,8 @@
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
-import { Canvas, useThree } from '@react-three/fiber'
-import { Component, Suspense, useEffect, type ReactNode } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Component, Suspense, useEffect, useRef, type ReactNode } from 'react'
+import type { DirectionalLight } from 'three'
+import { ROBOT_MODEL } from '../../config/robot'
 import { useReducedMotion } from '../../lib/useReducedMotion'
 import { RobotGLB } from './RobotGLB'
 import { RobotPrimitive } from './RobotPrimitive'
@@ -18,6 +20,17 @@ class GlbBoundary extends Component<{ fallback: ReactNode; children: ReactNode }
   }
 }
 
+/** Force un rendu quand le modèle a fini de charger (utile en frameloop="demand"). */
+function InvalidateOnMount() {
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => {
+    invalidate()
+    const id = window.setTimeout(() => invalidate(), 100)
+    return () => window.clearTimeout(id)
+  }, [invalidate])
+  return null
+}
+
 function Model({ running }: { running: boolean }) {
   if (!__HAS_ROBOT_GLB__) return <RobotPrimitive running={running} />
   const fallback = <RobotPrimitive running={running} />
@@ -25,6 +38,7 @@ function Model({ running }: { running: boolean }) {
     <GlbBoundary fallback={fallback}>
       <Suspense fallback={null}>
         <RobotGLB running={running} />
+        <InvalidateOnMount />
       </Suspense>
     </GlbBoundary>
   )
@@ -38,6 +52,29 @@ function Invalidate({ running }: { running: boolean }) {
   }, [running, invalidate])
   return null
 }
+
+/** Lumières de contour placées à l'opposé de la caméra : elles suivent la rotation pour toujours détourer le robot. */
+function RimLights({ intensity }: { intensity: number }) {
+  const a = useRef<DirectionalLight>(null)
+  const b = useRef<DirectionalLight>(null)
+  const camera = useThree((s) => s.camera)
+  useFrame(() => {
+    const { x, z } = camera.position
+    // Derrière le robot, légèrement décalées à gauche et à droite de l'axe de vue.
+    a.current?.position.set(-x * 1.2 + z * 0.6, 2.6, -z * 1.2 - x * 0.6)
+    b.current?.position.set(-x * 1.2 - z * 0.6, 1.8, -z * 1.2 + x * 0.6)
+  })
+  return (
+    <>
+      <directionalLight ref={a} intensity={intensity} color="#e6fbff" />
+      <directionalLight ref={b} intensity={intensity * 0.7} color="#9be6f6" />
+    </>
+  )
+}
+
+const IS_GLB = __HAS_ROBOT_GLB__
+const ENV_INTENSITY = IS_GLB ? ROBOT_MODEL.envIntensity : 1
+const RIM_INTENSITY = IS_GLB ? ROBOT_MODEL.rimIntensity : 0
 
 export default function RobotViewer({ running }: { running: boolean }) {
   const reduced = useReducedMotion()
@@ -53,7 +90,9 @@ export default function RobotViewer({ running }: { running: boolean }) {
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 5, 4]} intensity={1.8} />
       <directionalLight position={[-4, 2, -3]} intensity={0.6} color="#bdeff9" />
-      <Environment resolution={128} frames={1}>
+      {RIM_INTENSITY > 0 && <RimLights intensity={RIM_INTENSITY} />}
+      <Environment resolution={256} frames={1} environmentIntensity={ENV_INTENSITY}>
+        <Lightformer form="ring" intensity={1.5} position={[0, 3, -4]} scale={3} />
         <Lightformer form="rect" intensity={2.5} position={[0, 4, 2]} scale={[6, 2, 1]} />
         <Lightformer form="rect" intensity={1.2} color="#bdeff9" position={[-4, 1, 0]} rotation-y={Math.PI / 2} scale={[4, 2, 1]} />
         <Lightformer form="rect" intensity={1} position={[4, 1, -2]} rotation-y={-Math.PI / 2} scale={[4, 2, 1]} />

@@ -46,3 +46,6 @@ export function RobotGLB({ running }: { running: boolean }) {
     </>
   )
 }
+
+// Lance le téléchargement du modèle dès le chargement du module 3D.
+if (__HAS_ROBOT_GLB__) useGLTF.preload(ROBOT_MODEL.path, DRACO_PATH, true)
