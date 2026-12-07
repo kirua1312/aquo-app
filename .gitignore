@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Sauvegarde locale du modèle 3D d’origine (npm run optimize:glb)
+.cache
+public/models/.robot.tmp.glb
