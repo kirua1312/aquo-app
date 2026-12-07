@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { IntrusionOverlay } from './components/IntrusionOverlay'
 import { TabBar } from './components/TabBar'
 import { useHashRoute, type Tab } from './lib/useHashRoute'
 import { HomeTab } from './tabs/HomeTab'
@@ -10,8 +11,9 @@ import { ScheduleTab } from './tabs/ScheduleTab'
 export default function App() {
   const { route, navigate } = useHashRoute()
 
+  // Remonte en haut à chaque changement d'onglet (sauf lien profond, ex. #programmation/alarme).
   useEffect(() => {
-    window.scrollTo({ top: 0 })
+    if (!window.location.hash.includes('/')) window.scrollTo({ top: 0 })
   }, [route.tab])
 
   const go = (t: Tab) => navigate(t)
@@ -28,13 +30,14 @@ export default function App() {
         }}
       >
         <div key={route.tab} className="anim-tab-in">
-          {route.tab === 'accueil' && <HomeTab onNavigate={go} />}
-          {route.tab === 'programmation' && <ScheduleTab />}
+          {route.tab === 'accueil' && <HomeTab onOpenAlarm={() => navigate('programmation', 'alarme')} />}
+          {route.tab === 'programmation' && <ScheduleTab focusAlarm={route.sub === 'alarme'} />}
           {route.tab === 'newsletter' && <NewsletterTab articleId={route.sub} onOpen={(id) => navigate('newsletter', id)} />}
           {route.tab === 'profil' && <ProfileTab />}
         </div>
       </main>
       <TabBar current={route.tab} onChange={go} />
+      <IntrusionOverlay />
     </div>
   )
 }
