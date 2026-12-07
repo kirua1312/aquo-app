@@ -16,8 +16,8 @@ const src = join(root, 'public/models/robot.glb')
 const tmp = join(root, 'public/models/.robot.tmp.glb')
 const backup = join(root, '.cache/robot.source.glb')
 const bin = join(root, 'node_modules/.bin', process.platform === 'win32' ? 'gltf-transform.cmd' : 'gltf-transform')
-const LIMIT = 5 * 1024 * 1024
-const mb = (b) => `${(b / 1024 / 1024).toFixed(2)} Mo`
+const LIMIT = 5e6
+const mb = (b) => `${(b / 1e6).toFixed(2)} Mo`
 
 if (!existsSync(src)) {
   console.error('✗ public/models/robot.glb introuvable. Copiez d’abord votre modèle à cet emplacement.')
