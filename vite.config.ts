@@ -1,5 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { BRAND } from './src/config/brand.ts'
@@ -13,11 +15,26 @@ function brandHtml(): Plugin {
   }
 }
 
+/**
+ * Expose __HAS_ROBOT_GLB__ : true si public/models/robot.glb existe au moment du build.
+ * Déposer le fichier suffit (redémarrer `npm run dev` en local).
+ */
+function robotGlb(): Plugin {
+  const file = fileURLToPath(new URL('./public/models/robot.glb', import.meta.url))
+  return {
+    name: 'robot-glb',
+    config: () => ({ define: { __HAS_ROBOT_GLB__: JSON.stringify(existsSync(file)) } }),
+  }
+}
+
 export default defineConfig({
+  // three.js (~1 Mo) est isolé dans un chunk chargé à la demande.
+  build: { chunkSizeWarningLimit: 1200 },
   plugins: [
     react(),
     tailwindcss(),
     brandHtml(),
+    robotGlb(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
