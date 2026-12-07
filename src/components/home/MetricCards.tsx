@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { fmt0, fmt1, fmtDuration } from '../../lib/format'
 import { cx } from '../../lib/cx'
 import { autonomyMinutes, CHLORINE, LEVEL_LABEL, PH, type WaterLevel } from '../../lib/water'
+import { useSettings } from '../../state/SettingsContext'
 import { useSimulation } from '../../state/SimulationContext'
 import { Card } from '../ui/Card'
 import { FillGauge, RangeGauge } from '../ui/Gauge'
@@ -71,6 +72,8 @@ function LevelVisual({ level }: { level: WaterLevel }) {
 
 export function MetricCards() {
   const { readings, running } = useSimulation()
+  const { unit } = useSettings().settings
+  const toUnit = (c: number) => (unit === 'F' ? c * 1.8 + 32 : c)
   const { battery, ph, chlorine, temp, level } = readings
   const phOk = ph >= PH.idealMin && ph <= PH.idealMax
   const clOk = chlorine >= CHLORINE.idealMin && chlorine <= CHLORINE.idealMax
@@ -128,12 +131,19 @@ export function MetricCards() {
       <Metric
         icon={<Thermometer size={16} aria-hidden />}
         label="Température de l'eau"
-        value={fmt1(temp)}
-        unit="°C"
+        value={fmt1(toUnit(temp))}
+        unit={unit === 'F' ? '°F' : '°C'}
         className="col-span-2"
         status={{ text: temp >= 24 && temp <= 29 ? 'Agréable' : temp < 24 ? 'Fraîche' : 'Chaude', ok: true }}
       >
-        <RangeGauge min={14} max={34} value={temp} idealMin={24} idealMax={29} label="Température de l'eau" />
+        <RangeGauge
+          min={toUnit(14)}
+          max={toUnit(34)}
+          value={toUnit(temp)}
+          idealMin={toUnit(24)}
+          idealMax={toUnit(29)}
+          label="Température de l'eau"
+        />
       </Metric>
     </div>
   )
