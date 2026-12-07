@@ -1,5 +1,6 @@
 import { Pause, Play } from 'lucide-react'
 import { useState } from 'react'
+import { AlarmBadge } from '../components/AlarmBadge'
 import { DemoScenarioSheet } from '../components/home/DemoScenarioSheet'
 import { MetricCards } from '../components/home/MetricCards'
 import { WaterStatusCard } from '../components/home/WaterStatusCard'
@@ -9,13 +10,11 @@ import { SectionTitle } from '../components/ui/SectionTitle'
 import { BRAND } from '../config/brand'
 import { cx } from '../lib/cx'
 import { fmtAgo } from '../lib/format'
-import type { Tab } from '../lib/useHashRoute'
 import { useSimulation } from '../state/SimulationContext'
 
-export function HomeTab({ onNavigate }: { onNavigate: (t: Tab) => void }) {
+export function HomeTab({ onOpenAlarm }: { onOpenAlarm: () => void }) {
   const { running, zone, start, stop, lastMeasureAt, now } = useSimulation()
   const [demoOpen, setDemoOpen] = useState(false)
-  void onNavigate
 
   return (
     <div>
@@ -24,7 +23,7 @@ export function HomeTab({ onNavigate }: { onNavigate: (t: Tab) => void }) {
           <p className="text-[13px] font-semibold tracking-[0.18em] text-muted">{BRAND.name}</p>
           <h1 className="text-[28px] leading-tight font-semibold tracking-tight">{BRAND.robot}</h1>
         </div>
-        <div id="home-header-slot" />
+        <AlarmBadge onClick={onOpenAlarm} />
       </header>
 
       <RobotStage running={running} />
