@@ -12,7 +12,7 @@ export function AlarmBadge({ onClick }: { onClick: () => void }) {
         'inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold',
         armed ? 'bg-danger/12 text-danger' : 'bg-surface text-muted',
       )}
-      aria-label={armed ? 'Alarme active, voir les réglages' : 'Alarme désactivée, voir les réglages'}
+      aria-label={armed ? 'Alarme active : voir les réglages' : 'Alarme off : voir les réglages'}
     >
       {armed ? (
         <>
