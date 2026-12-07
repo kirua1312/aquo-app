@@ -16,7 +16,9 @@ export function fmtTime(d: Date) {
 }
 
 export function fmtDate(d: Date | string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) {
-  return new Date(d).toLocaleDateString('fr-FR', opts)
+  // Une date « AAAA-MM-JJ » est lue à midi local pour éviter tout décalage de fuseau.
+  const date = typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T12:00:00`) : new Date(d)
+  return date.toLocaleDateString('fr-FR', opts)
 }
 
 export function fmtAgo(from: number, now: number) {
