@@ -21,14 +21,14 @@ export const LEVEL_LABEL: Record<WaterLevel, string> = {
 export const SCENARIOS: Array<{ id: Scenario; label: string; hint: string }> = [
   { id: 'normal', label: 'Normal', hint: 'Eau équilibrée' },
   { id: 'ph-high', label: 'pH élevé', hint: 'pH ≈ 8,1' },
-  { id: 'chlorine-low', label: 'Chlore bas', hint: 'Chlore ≈ 0,5 mg/L' },
+  { id: 'chlorine-low', label: 'Chlore bas', hint: 'Chlore ≈ 0,4 mg/L' },
   { id: 'level-low', label: 'Niveau bas', hint: "Niveau d'eau sous le skimmer" },
 ]
 
 export const SCENARIO_TARGETS: Record<Scenario, { ph: number; chlorine: number; level: WaterLevel }> = {
   normal: { ph: 7.38, chlorine: 1.8, level: 'optimal' },
   'ph-high': { ph: 8.1, chlorine: 1.7, level: 'optimal' },
-  'chlorine-low': { ph: 7.42, chlorine: 0.5, level: 'optimal' },
+  'chlorine-low': { ph: 7.42, chlorine: 0.4, level: 'optimal' },
   'level-low': { ph: 7.36, chlorine: 1.9, level: 'low' },
 }
 

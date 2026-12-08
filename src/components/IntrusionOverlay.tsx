@@ -1,6 +1,7 @@
 import { TriangleAlert, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { BRAND } from '../config/brand'
+import { lockScroll, unlockScroll } from '../lib/scrollLock'
 import { DEMO_CODE, useAlarm } from '../state/AlarmContext'
 import { useToast } from '../state/ToastContext'
 import { PinPad } from './ui/PinPad'
@@ -20,11 +21,9 @@ function Overlay({ intrusionAt }: { intrusionAt: number }) {
   const btn = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    document.documentElement.style.overflow = 'hidden'
-    btn.current?.focus()
-    return () => {
-      document.documentElement.style.overflow = ''
-    }
+    lockScroll()
+    btn.current?.focus({ preventScroll: true })
+    return () => unlockScroll()
   }, [])
   const time = new Date(intrusionAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 

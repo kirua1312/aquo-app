@@ -97,9 +97,6 @@
   select {
     font-size: 16px; /* évite le zoom iOS */
   }
-  dialog {
-    color: inherit;
-  }
 }
 
 @utility tabular {
@@ -231,26 +228,23 @@
   animation: alarm-flash 1.2s ease-in-out infinite;
 }
 
-dialog.sheet {
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  width: 100%;
-  height: 100%;
+/* Feuilles modales (src/components/ui/Sheet.tsx) */
+.sheet-root {
+  position: fixed;
   inset: 0;
+  z-index: 60;
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100dvh;
 }
-dialog.sheet::backdrop {
-  background: rgb(0 0 0 / 0.45);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+.sheet-bottom {
+  max-height: 85vh;
+  max-height: 85dvh;
 }
-dialog.sheet[open] .sheet-panel {
+.sheet-panel {
   animation: sheet-in 0.38s var(--ease-out-soft) both;
 }
-dialog.sheet[open]::backdrop {
+.sheet-backdrop {
   animation: fade-in 0.25s ease-out both;
 }
 

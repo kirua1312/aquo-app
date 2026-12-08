@@ -24,7 +24,11 @@ dist-ssr
 *.sw?
 
 # Sauvegarde locale du modèle 3D d’origine (npm run optimize:glb)
-.cache
+.cache/
 public/models/.robot.tmp.glb
 .vercel
 .env*
+
+# Playwright
+test-results/
+playwright-report/
