@@ -132,8 +132,8 @@ function Subscription() {
         Changer de formule
       </Button>
 
-      <Sheet open={open} onClose={() => setOpen(false)} title="Changer de formule">
-        <div className="flex flex-col gap-3 pt-2">
+      <Sheet open={open} onClose={() => setOpen(false)} title="Changer de formule" full>
+        <div className="flex flex-col gap-3 pt-4">
           {PLANS.map((p) => {
             const active = p.id === current.id
             return (
@@ -233,7 +233,7 @@ function Support() {
         ))}
       </List>
 
-      <Sheet open={open} onClose={() => setOpen(false)} title="Nouvelle demande SAV">
+      <Sheet open={open} onClose={() => setOpen(false)} title="Demande SAV" full>
         {sent ? (
           <div className="flex flex-col items-center py-6 text-center">
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ok/15 text-ok">
@@ -248,7 +248,7 @@ function Support() {
             </Button>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="pt-2">
+          <form onSubmit={submit} noValidate className="pt-4">
             <fieldset>
               <legend className="mb-2 text-[13px] font-medium text-muted">Type de problème</legend>
               <div className="flex flex-wrap gap-2">
@@ -315,8 +315,8 @@ function Contacts() {
         <Row icon={MessageCircle} label="Chat / WhatsApp" value={BRAND.support.chat} onClick={() => setChatOpen(true)} />
         <Row icon={Clock} label="Horaires" value={BRAND.support.hours} />
       </List>
-      <Sheet open={chatOpen} onClose={() => setChatOpen(false)} title="Chat avec le SAV">
-        <div className="pt-2 pb-2">
+      <Sheet open={chatOpen} onClose={() => setChatOpen(false)} title="Chat SAV" full>
+        <div className="pt-4 pb-2">
           <div className="max-w-[85%] rounded-[20px] rounded-bl-md bg-surface px-4 py-3 text-[15px]">
             Bonjour {USER.firstName} 👋 Je suis Léa, conseillère {BRAND.name}. Comment puis-je vous aider avec votre {BRAND.robot} ?
           </div>

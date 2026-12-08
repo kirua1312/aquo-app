@@ -10,6 +10,7 @@ import { BRAND } from '../config/brand'
 import { ARTICLES, type Article } from '../data/articles'
 import { cx } from '../lib/cx'
 import { fmtDate } from '../lib/format'
+import { silentBack } from '../lib/sheetHistory'
 import { usePersistentState } from '../lib/storage'
 import { useToast } from '../state/ToastContext'
 
@@ -127,7 +128,7 @@ export function NewsletterTab({ articleId, onOpen }: { articleId: string | null;
     onOpen(id)
   }
   const close = () => {
-    if (openedInApp.current) window.history.back()
+    if (openedInApp.current) void silentBack()
     else onOpen(null)
     openedInApp.current = false
   }
@@ -144,10 +145,10 @@ export function NewsletterTab({ articleId, onOpen }: { articleId: string | null;
         ))}
       </div>
 
-      <Sheet open={!!current} onClose={close} full labelledBy="article-title">
+      <Sheet open={!!current} onClose={close} full title="Newsletter" manageHistory={false}>
         {current && (
           <article className="pb-6">
-            <ArticleArt art={current.art} className="-mx-5 mt-1 h-48 w-[calc(100%+2.5rem)] max-w-none" />
+            <ArticleArt art={current.art} className="-mx-5 h-48 w-[calc(100%+2.5rem)] max-w-none" />
             <p className="mt-5 text-[12px] font-semibold tracking-wide text-accent-ink uppercase">{current.tag}</p>
             <h2 id="article-title" className="mt-1 text-[28px] leading-tight font-semibold tracking-tight">
               {current.title}

@@ -7,6 +7,10 @@ import { SettingsProvider } from './state/SettingsContext.tsx'
 import { SimulationProvider } from './state/SimulationContext.tsx'
 import { ToastProvider } from './state/ToastContext.tsx'
 
+// L'app gère elle-même le scroll (onglets, verrou des Sheets) : pas de restauration automatique
+// au retour arrière, qui ramènerait la page en haut après la fermeture d'une Sheet.
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ToastProvider>
